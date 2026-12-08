@@ -1,0 +1,5 @@
+{
+ "prediction": "own macro-F1 == sklearn f1_score(average='macro', labels=0..9, zero_division=0) incl. missing classes and constant predictions",
+ "n_cases": 300,
+ "max_abs_diff": 2.7755575615628914e-17
+}

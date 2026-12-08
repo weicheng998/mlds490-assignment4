@@ -1,0 +1,86 @@
+{
+ "B": 17,
+ "act": "relu",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "protocol": {
+  "lr": 0.05,
+  "momentum": 0.9,
+  "patience": 10,
+  "min_delta": 0.0001,
+  "max_epochs": 3000,
+  "hidden": 128,
+  "dedupe": true
+ },
+ "gpu": "NVIDIA GeForce GTX 1080",
+ "data": {
+  "n_raw": 9517,
+  "n_dup_removed": 20,
+  "n_dup_label_conflict": 0,
+  "n_train": 7597,
+  "n_val": 1900
+ },
+ "rows": [
+  {
+   "seed": 0,
+   "inner_best_steps": 3927,
+   "inner_f1": 0.9619331273054176,
+   "val_f1_same_steps": 0.9603453380483323,
+   "val_f1_same_epochs": 0.9621848474009517,
+   "steps_same_epochs": 4906,
+   "val_f1_early_stopping": 0.9687805293444381,
+   "es_best_steps": 5352
+  },
+  {
+   "seed": 1,
+   "inner_best_steps": 2856,
+   "inner_f1": 0.9607730539578245,
+   "val_f1_same_steps": 0.9598430159421639,
+   "val_f1_same_epochs": 0.9671853420529333,
+   "steps_same_epochs": 3568,
+   "val_f1_early_stopping": 0.9683607755231066,
+   "es_best_steps": 5798
+  },
+  {
+   "seed": 2,
+   "inner_best_steps": 2856,
+   "inner_f1": 0.9587480069427319,
+   "val_f1_same_steps": 0.9615787686390839,
+   "val_f1_same_epochs": 0.9587075113330479,
+   "steps_same_epochs": 3568,
+   "val_f1_early_stopping": 0.9669899571587062,
+   "es_best_steps": 5798
+  },
+  {
+   "seed": 3,
+   "inner_best_steps": 2856,
+   "inner_f1": 0.9598536870461235,
+   "val_f1_same_steps": 0.9684988109916537,
+   "val_f1_same_epochs": 0.9633769427520719,
+   "steps_same_epochs": 3568,
+   "val_f1_early_stopping": 0.969518684192528,
+   "es_best_steps": 5352
+  },
+  {
+   "seed": 4,
+   "inner_best_steps": 2499,
+   "inner_f1": 0.9660773832701732,
+   "val_f1_same_steps": 0.9568718285732178,
+   "val_f1_same_epochs": 0.9658565376355814,
+   "steps_same_epochs": 3122,
+   "val_f1_early_stopping": 0.9705048498027051,
+   "es_best_steps": 5798
+  }
+ ],
+ "val_f1_same_steps_mean": 0.9614275524388903,
+ "val_f1_same_steps_sd": 0.004314572044133597,
+ "val_f1_same_epochs_mean": 0.9634622362349173,
+ "val_f1_same_epochs_sd": 0.003310611810269356,
+ "val_f1_early_stopping_mean": 0.9688309592042967,
+ "val_f1_early_stopping_sd": 0.0013122289997909214
+}

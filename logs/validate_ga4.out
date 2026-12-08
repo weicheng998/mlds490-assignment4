@@ -1,0 +1,4 @@
+--- ga_ablation
+  prediction: 200 runs per variant. First prediction (pure age-based GA beats random search at equal unique evaluations) FAILED in the first run; this led to the one-elite default. Current predictions: default beats random search; pure age-based loses its best (success_best_ever >> success); raw roulette is weake
+  results: {'smooth bowl, noise 0.002': {'GA default (age + 1 elite)': {'median_regret': 0.00019262198092317995, 'mean_regret': 0.0005445895426165992, 'success': 0.845, 'success_best_ever': 0.845, 'mean_unique_evals': 87.3, 'final_pop_mean_fitness': 0.9627514758088414, 'final_pop_mean_fitness_se': 0.0001346386
+    (ga_ablation: 25.4s)

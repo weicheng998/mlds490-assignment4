@@ -1,0 +1,10 @@
+[sweep mlds-deepdish1_3] pid 0c659be5 {'n_raw': 9517, 'n_dup_removed': 20, 'n_dup_label_conflict': 0, 'n_train': 7597, 'n_val': 1900} gpu=NVIDIA GeForce GTX 1080 jobs=454 todo=454
+  0/454 relu B=28 seed=0 f1=0.9617 ep=26 wall=8.5s
+  20/454 tanh B=177 seed=0 f1=0.9529 ep=105 wall=9.1s
+  40/454 tanh B=389 seed=0 f1=0.9508 ep=188 wall=5.0s
+  60/454 tanh B=611 seed=0 f1=0.9508 ep=320 wall=5.6s
+  80/454 relu B=731 seed=0 f1=0.9553 ep=260 wall=4.0s
+  100/454 tanh B=867 seed=0 f1=0.9508 ep=442 wall=5.7s
+  120/454 sigmoid B=372 seed=0 f1=0.9527 ep=642 wall=18.2s
+  140/454 sigmoid B=494 seed=0 f1=0.9488 ep=642 wall=14.5s
+  160/454 sigmoid B=423 seed=1 f1=0.9468 ep=501 wall=18.9s

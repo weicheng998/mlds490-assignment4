@@ -1,0 +1,31 @@
+{
+ "prediction": "true relu - sigmoid gap is 0.020 at every B. With raw B (16..1024) and ONE isotropic length scale, the fitted length scale is in 'B units' (>> 1), so a one-hot change (distance sqrt 2) barely moves the kernel and the GP mean nearly ignores the activation... unless the length scale collapses; with log2 B + ARD the gap is recovered",
+ "true_gap": 0.02,
+ "results": {
+  "int B + package kernel": {
+   "length_scale": [
+    0.008
+   ],
+   "pred_at_B300": {
+    "relu": 0.953740029550913,
+    "sigmoid": 0.953740029550913,
+    "tanh": 0.953740029550913
+   },
+   "pred_relu_minus_sigmoid": 0.0
+  },
+  "log2 B + ARD (mine)": {
+   "length_scale": [
+    7.79,
+    1.437,
+    1.501,
+    9611.985
+   ],
+   "pred_at_B300": {
+    "relu": 0.9648288652187229,
+    "sigmoid": 0.9447072365330943,
+    "tanh": 0.9548312318091529
+   },
+   "pred_relu_minus_sigmoid": 0.020121628685628612
+  }
+ }
+}

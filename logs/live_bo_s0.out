@@ -1,0 +1,117 @@
+/nfs/home/kgh4513/mlds_a4/automl/bo.py:45: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  opt = BayesianOptimization(f=f, pbounds=pbounds, acquisition_function=af, random_state=seed,
+|   iter    |  target   |   log2B   |    act    |
+-------------------------------------------------
+[2026-12-08 20:00:03] probe   0 sigmoid B= 157 f1=0.9484 trained=1
+| 1         | 0.9483541 | 7.2928810 | sigmoid   |
+[2026-12-08 20:00:20] probe   1 sigmoid B= 536 f1=0.9462 trained=2
+| 2         | 0.9461696 | 9.0655944 | sigmoid   |
+[2026-12-08 20:00:26] probe   2 tanh    B= 214 f1=0.9503 trained=3
+| 3         | 0.9502697 | 7.7413821 | tanh      |
+[2026-12-08 20:00:31] probe   3 tanh    B=  99 f1=0.9530 trained=4
+| 4         | 0.9529754 | 6.6255232 | tanh      |
+[2026-12-08 20:00:42] probe   4 relu    B=  20 f1=0.9666 trained=5
+| 5         | 0.9665741 | 4.3402778 | relu      |
+[2026-12-08 20:00:47] probe   5 relu    B= 951 f1=0.9547 trained=6
+| 6         | 0.9546907 | 9.8939750 | relu      |
+[2026-12-08 20:00:53] probe   6 relu    B=  62 f1=0.9552 trained=7
+| 7         | 0.9551528 | 5.9582318 | relu      |
+[2026-12-08 20:01:26] probe   7 sigmoid B=  16 f1=0.9571 trained=8
+| 8         | 0.9570619 | 4.0       | sigmoid   |
+[2026-12-08 20:01:38] probe   8 relu    B=  16 f1=0.9682 trained=9
+| 9         | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:39] probe   9 relu    B=  16 f1=0.9682 trained=9
+Data point [4. 1. 0. 0.] is not unique. 1 duplicates registered. Continuing ...
+| 10        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:53] probe  10 tanh    B=  16 f1=0.9609 trained=10
+| 11        | 0.9609381 | 4.0       | tanh      |
+[2026-12-08 20:01:54] probe  11 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 2 duplicates registered. Continuing ...
+| 12        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:54] probe  12 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 3 duplicates registered. Continuing ...
+| 13        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:55] probe  13 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 4 duplicates registered. Continuing ...
+| 14        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:56] probe  14 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 5 duplicates registered. Continuing ...
+| 15        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:57] probe  15 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 6 duplicates registered. Continuing ...
+| 16        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:57] probe  16 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 7 duplicates registered. Continuing ...
+| 17        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:58] probe  17 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 8 duplicates registered. Continuing ...
+| 18        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:58] probe  18 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 9 duplicates registered. Continuing ...
+| 19        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:01:59] probe  19 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 10 duplicates registered. Continuing ...
+| 20        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:00] probe  20 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 11 duplicates registered. Continuing ...
+| 21        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:01] probe  21 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 12 duplicates registered. Continuing ...
+| 22        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:01] probe  22 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 13 duplicates registered. Continuing ...
+| 23        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:02] probe  23 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 14 duplicates registered. Continuing ...
+| 24        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:03] probe  24 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 15 duplicates registered. Continuing ...
+| 25        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:03] probe  25 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 16 duplicates registered. Continuing ...
+| 26        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:04] probe  26 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 17 duplicates registered. Continuing ...
+| 27        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:05] probe  27 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 18 duplicates registered. Continuing ...
+| 28        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:05] probe  28 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 19 duplicates registered. Continuing ...
+| 29        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:06] probe  29 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 20 duplicates registered. Continuing ...
+| 30        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:07] probe  30 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 21 duplicates registered. Continuing ...
+| 31        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:07] probe  31 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 22 duplicates registered. Continuing ...
+| 32        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:10] probe  32 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 23 duplicates registered. Continuing ...
+| 33        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:11] probe  33 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 24 duplicates registered. Continuing ...
+| 34        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:13] probe  34 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 25 duplicates registered. Continuing ...
+| 35        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:15] probe  35 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 26 duplicates registered. Continuing ...
+| 36        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:17] probe  36 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 27 duplicates registered. Continuing ...
+| 37        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:20] probe  37 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 28 duplicates registered. Continuing ...
+| 38        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:22] probe  38 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 29 duplicates registered. Continuing ...
+| 39        | 0.9681707 | 4.0       | relu      |
+[2026-12-08 20:02:23] probe  39 relu    B=  16 f1=0.9682 trained=10
+Data point [4. 1. 0. 0.] is not unique. 30 duplicates registered. Continuing ...
+| 40        | 0.9681707 | 4.0       | relu      |
+=================================================
+
+BEST {'B': 16, 'act': 'relu', 'fitness': 0.9681707375883559}

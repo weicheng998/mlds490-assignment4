@@ -1,0 +1,17 @@
+--- ga_flat
+  prediction: constant fitness: an unbiased GA keeps the gene distribution uniform: each act 1/3, B-code v uniform on 0..1023 (mean 511.5). One random individual per run, 3000 runs, 60 generations. For the bits2 code, theory (exact Markov chain of mutation + repair) predicts a drift to relu: stationary law below
+  bits2_mutation_only_stationary_theory: [0.3929, 0.3036, 0.3036]
+  n_runs: 3000
+  generations: 60
+  results: {'ternary act locus (default)': {'act_freq': [0.338, 0.3363, 0.3257], 'act_chi2_p': 0.6683120993235605, 'v_hist_8bins': [349, 374, 400, 391, 360, 395, 381, 350], 'v_chi2_p': 0.370700017680621, 'v_mean': 512.2933333333333, 'v_mean_se': 5.287715279217866, 'mean_unique_pheno_by_gen': [11.92, 11.47, 11.
+    (ga_flat: 8.4s)
+--- ga_ablation
+  prediction: 200 runs per variant: default GA beats random search with the same number of unique evaluations; raw roulette is weaker (almost no selection pressure); no mutation loses diversity and does worse. (After the first run, I added the sharp-peak function and the best-ever score; see report.)
+  results: {'smooth bowl, noise 0.002': {'GA default (window, pm=1/11, pc=0.9)': {'median_regret': 0.0005700996258701241, 'mean_regret': 0.0010076356323150536, 'success': 0.66, 'success_best_ever': 0.785, 'mean_unique_evals': 89.64, 'final_unique_pheno': 10.365, 'mean_curve': [0.95447, 0.95522, 0.95624, 0.9574
+    (ga_ablation: 18.5s)
+--- ga_track
+  prediction: if the optimum moves (B* in {16, 45, 200, 700, 1024}, best act changes), the GA's pick moves with it: median |log2 B_found - log2 B*| < 0.3 and the right activation in > 90% of 40 runs, also at the boundaries 16 and 1024
+  rows: [{'Bstar': 16, 'act': 'relu', 'median_abs_log2_err': 0.3923174227787607, 'q90_abs_log2_err': 1.2479275134435852, 'act_correct': 0.825, 'median_found_B': 21.0}, {'Bstar': 16, 'act': 'sigmoid', 'median_abs_log2_err': 0.35712275883306166, 'q90_abs_log2_err': 1.0609000439855032, 'act_correct': 0.975, 'm
+  worst_median_log2_err: 0.5235619560570131
+  min_act_correct: 0.825
+    (ga_track: 1.8s)

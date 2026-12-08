@@ -1,0 +1,18 @@
+lr=0.02 mom=0.9 relu    B=  16 f1=0.9618 best_ep=19 ep=29 cap=False div=False wall=2.3
+lr=0.02 mom=0.9 relu    B= 128 f1=0.9547 best_ep=108 ep=118 cap=False div=False wall=1.8
+lr=0.02 mom=0.9 relu    B=1024 f1=0.9509 best_ep=755 ep=765 cap=False div=False wall=6.7
+lr=0.02 mom=0.9 sigmoid B=  16 f1=0.9596 best_ep=108 ep=118 cap=False div=False wall=9.3
+lr=0.02 mom=0.9 sigmoid B= 128 f1=0.9505 best_ep=496 ep=506 cap=False div=False wall=8.3
+lr=0.02 mom=0.9 sigmoid B=1024 f1=0.9382 best_ep=2163 ep=2173 cap=False div=False wall=21.3
+lr=0.02 mom=0.9 tanh    B=  16 f1=0.9556 best_ep=27 ep=37 cap=False div=False wall=3.0
+lr=0.02 mom=0.9 tanh    B= 128 f1=0.9480 best_ep=146 ep=156 cap=False div=False wall=3.0
+lr=0.02 mom=0.9 tanh    B=1024 f1=0.9485 best_ep=971 ep=981 cap=False div=False wall=12.7
+lr=0.1 mom=0.9 relu    B=  16 f1=0.9669 best_ep=17 ep=27 cap=False div=False wall=2.1
+lr=0.1 mom=0.9 relu    B= 128 f1=0.9585 best_ep=25 ep=35 cap=False div=False wall=0.6
+lr=0.1 mom=0.9 relu    B=1024 f1=0.9543 best_ep=184 ep=194 cap=False div=False wall=1.7
+lr=0.1 mom=0.9 sigmoid B=  16 f1=0.9624 best_ep=19 ep=29 cap=False div=False wall=2.3
+lr=0.1 mom=0.9 sigmoid B= 128 f1=0.9522 best_ep=108 ep=118 cap=False div=False wall=2.0
+lr=0.1 mom=0.9 sigmoid B=1024 f1=0.9499 best_ep=708 ep=718 cap=False div=False wall=6.9
+lr=0.1 mom=0.9 tanh    B=  16 f1=0.9648 best_ep=18 ep=28 cap=False div=False wall=2.3
+lr=0.1 mom=0.9 tanh    B= 128 f1=0.9547 best_ep=44 ep=54 cap=False div=False wall=1.1
+lr=0.1 mom=0.9 tanh    B=1024 f1=0.9509 best_ep=199 ep=209 cap=False div=False wall=2.7

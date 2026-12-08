@@ -1,0 +1,26 @@
+{
+ "prediction": "drop_last with a fresh permutation each epoch: B=1000 on n=7597 gives 7 batches of exactly 1000 (597 samples skipped per epoch, different ones each time); over 200 epochs every sample is used ~184 times with Binomial spread (no sample starved); B > n trains with one full-split batch",
+ "batch_sizes": [
+  1000
+ ],
+ "steps_per_epoch": 7,
+ "epochs": 200,
+ "uses_min": 167,
+ "uses_max": 197,
+ "uses_mean": 184.2832697117283,
+ "uses_expected": 184.2832697117283,
+ "uses_sd": 3.83485610009798,
+ "binomial_sd": 3.805476610557515,
+ "B_gt_n": {
+  "B": 1024,
+  "n": 300,
+  "B_eff": 300,
+  "steps_per_epoch": 1,
+  "f1_finite": true
+ },
+ "B_eq_n": {
+  "B": 16,
+  "n": 16,
+  "steps_per_epoch": 1
+ }
+}

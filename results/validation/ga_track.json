@@ -1,0 +1,127 @@
+{
+ "prediction": "if the optimum moves (B* in {16, 45, 200, 700, 1024}, best act changes), the GA's pick moves with it: median |log2 B_found - log2 B*| < 0.3 and the right activation in > 90% of 40 runs, also at the boundaries 16 and 1024",
+ "rows": [
+  {
+   "Bstar": 16,
+   "act": "relu",
+   "median_abs_log2_err": 0.0,
+   "q90_abs_log2_err": 0.32896702767650254,
+   "act_correct": 1.0,
+   "median_found_B": 16.0
+  },
+  {
+   "Bstar": 16,
+   "act": "sigmoid",
+   "median_abs_log2_err": 0.0,
+   "q90_abs_log2_err": 0.16992500144231215,
+   "act_correct": 1.0,
+   "median_found_B": 16.0
+  },
+  {
+   "Bstar": 16,
+   "act": "tanh",
+   "median_abs_log2_err": 0.0,
+   "q90_abs_log2_err": 0.32896702767650254,
+   "act_correct": 1.0,
+   "median_found_B": 16.0
+  },
+  {
+   "Bstar": 45,
+   "act": "relu",
+   "median_abs_log2_err": 0.03170885972733828,
+   "q90_abs_log2_err": 0.13786348268466317,
+   "act_correct": 1.0,
+   "median_found_B": 45.0
+  },
+  {
+   "Bstar": 45,
+   "act": "sigmoid",
+   "median_abs_log2_err": 0.03170885972733828,
+   "q90_abs_log2_err": 0.09953567355091408,
+   "act_correct": 1.0,
+   "median_found_B": 45.0
+  },
+  {
+   "Bstar": 45,
+   "act": "tanh",
+   "median_abs_log2_err": 0.0,
+   "q90_abs_log2_err": 0.134301091711591,
+   "act_correct": 1.0,
+   "median_found_B": 45.0
+  },
+  {
+   "Bstar": 200,
+   "act": "relu",
+   "median_abs_log2_err": 0.014427431336092589,
+   "q90_abs_log2_err": 0.060043252937351285,
+   "act_correct": 1.0,
+   "median_found_B": 201.0
+  },
+  {
+   "Bstar": 200,
+   "act": "sigmoid",
+   "median_abs_log2_err": 0.014355292977070278,
+   "q90_abs_log2_err": 0.06379538424943992,
+   "act_correct": 1.0,
+   "median_found_B": 200.0
+  },
+  {
+   "Bstar": 200,
+   "act": "tanh",
+   "median_abs_log2_err": 0.0072135353176401296,
+   "q90_abs_log2_err": 0.05964705632210904,
+   "act_correct": 1.0,
+   "median_found_B": 200.0
+  },
+  {
+   "Bstar": 700,
+   "act": "relu",
+   "median_abs_log2_err": 0.020611331363256546,
+   "q90_abs_log2_err": 0.0754794564070938,
+   "act_correct": 1.0,
+   "median_found_B": 702.0
+  },
+  {
+   "Bstar": 700,
+   "act": "sigmoid",
+   "median_abs_log2_err": 0.008267615983600152,
+   "q90_abs_log2_err": 0.057029391092945234,
+   "act_correct": 1.0,
+   "median_found_B": 702.0
+  },
+  {
+   "Bstar": 700,
+   "act": "tanh",
+   "median_abs_log2_err": 0.014427431336092589,
+   "q90_abs_log2_err": 0.10912319452542078,
+   "act_correct": 1.0,
+   "median_found_B": 699.0
+  },
+  {
+   "Bstar": 1024,
+   "act": "relu",
+   "median_abs_log2_err": 0.027023070690517237,
+   "q90_abs_log2_err": 0.1947405250715132,
+   "act_correct": 1.0,
+   "median_found_B": 1005.0
+  },
+  {
+   "Bstar": 1024,
+   "act": "sigmoid",
+   "median_abs_log2_err": 0.014160869266762077,
+   "q90_abs_log2_err": 0.13550910069304917,
+   "act_correct": 1.0,
+   "median_found_B": 1014.0
+  },
+  {
+   "Bstar": 1024,
+   "act": "tanh",
+   "median_abs_log2_err": 0.038553208388285576,
+   "q90_abs_log2_err": 0.2131905008287282,
+   "act_correct": 1.0,
+   "median_found_B": 997.0
+  }
+ ],
+ "worst_median_log2_err": 0.038553208388285576,
+ "min_act_correct": 1.0
+}

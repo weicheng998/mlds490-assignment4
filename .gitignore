@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.DS_Store
+data/
+checkpoints/
+*.pdf
+!report/report.pdf
+results/evals/*.jsonl
+results/landscape/*.npz
+report/report.md
+report/report_src.md
+*.tmp

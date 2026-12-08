@@ -1,0 +1,33 @@
+{
+ "prediction": "with shuffled training labels every config gives val macro-F1 near chance (<= ~0.1); BO's best is not meaningfully above chance; real-label F1 is ~0.95",
+ "n_evals": 19,
+ "f1_min": 0.020585457979225688,
+ "f1_max": 0.08572437507811898,
+ "f1_mean": 0.05970118023558038,
+ "bo_best": {
+  "B": 72,
+  "act": "tanh",
+  "fitness": 0.08572437507811898
+ },
+ "epochs": [
+  18,
+  12,
+  11,
+  14,
+  13,
+  13,
+  11,
+  15,
+  11,
+  14,
+  11,
+  14,
+  14,
+  14,
+  17,
+  11,
+  14,
+  11,
+  11
+ ]
+}

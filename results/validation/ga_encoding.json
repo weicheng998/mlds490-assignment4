@@ -1,0 +1,21 @@
+{
+ "prediction": "every 10-bit B pattern decodes to an integer B in [16, 1024] with both ends reachable; (bits2 code) the invalid act code 11 (1/4 of 2-bit patterns) is repaired to a uniform valid code -> each act ~1/3 for random chromosomes; Gray neighbours differ in 1 bit; reachable B values are log-spaced (gap 1 at small B, <= 5 near 1024) and any B is within 0.4% of a reachable one",
+ "n_patterns": 4096,
+ "n_invalid_act_patterns": 1024,
+ "B_min": 16,
+ "B_max": 1024,
+ "n_reachable_B": 582,
+ "n_codes_per_B_at_16": 8,
+ "max_gap": 5,
+ "max_rel_gap": 0.0625,
+ "gray_adjacent_1bit": true,
+ "gray_roundtrip": true,
+ "reachable_B_roundtrip": true,
+ "max_rel_error_unreachable_B": 0.0037735849056603774,
+ "act_freq_after_repair": [
+  0.3329,
+  0.3331,
+  0.334
+ ],
+ "act_chi2_p": 0.9394600346409023
+}

@@ -1,0 +1,46 @@
+{
+ "prediction": "selection frequency = w_i/sum(w) (chi-square p > 0.01); zero-fitness never picked; all-zero -> uniform; raw F1 values in [0.950, 0.968] give almost no selection pressure (best/worst ~ 1.02)",
+ "freq": [
+  0.0,
+  0.0,
+  0.2002,
+  0.5006,
+  0.2991
+ ],
+ "p": [
+  0.0,
+  0.0,
+  0.2,
+  0.5,
+  0.3
+ ],
+ "chi2_p": 0.7055994879388962,
+ "zero_fitness_picks": 0,
+ "all_zero_counts": [
+  9992,
+  9853,
+  10034,
+  9956,
+  10018,
+  10147
+ ],
+ "all_zero_chi2_p": 0.45749100616856775,
+ "single_nonzero_counts": [
+  0,
+  0,
+  10000,
+  0,
+  0
+ ],
+ "near_equal_raw_best_over_worst": 1.0189473684210526,
+ "near_equal_window_best_over_worst": 10.999999999999998,
+ "near_equal_raw_p_best": 0.08411539798401112,
+ "near_equal_window_p_best": 0.1527777777777778,
+ "expected_parent_slots_of_best_per_gen_raw": 0.6729231838720889,
+ "expected_parent_slots_of_best_per_gen_window": 1.2222222222222223,
+ "nan_fitness_weights": [
+  0.0769,
+  0.0769,
+  0.8462
+ ]
+}

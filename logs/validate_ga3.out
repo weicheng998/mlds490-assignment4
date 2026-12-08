@@ -1,0 +1,19 @@
+--- ga_age
+  prediction: age-based survivor selection: population size is constant; every individual that dies lived exactly L = 3 generations after its birth generation (initial ones: 3 minus their staggered start age), regardless of fitness; even a super-fit individual (fitness 1.0 vs 0.95) dies on schedule; with the one-
+  pop_sizes: [12]
+  max_age_seen: 2
+  lifetime_counts: [0, 200, 200, 5600]
+  lifetime_counts_elitism: [0, 200, 1262, 4418, 22, 21, 15, 15, 11, 9, 3, 4, 3, 4, 1, 0, 2, 3, 0, 2, 1, 2, 0, 0, 1, 1]
+  superfit_alive_in_gens: [0, 1]
+  superfit_alive_in_gens_elitism: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    (ga_age: 2.8s)
+--- ga_ablation
+  prediction: 200 runs per variant. First prediction (pure age-based GA beats random search at equal unique evaluations) FAILED in the first run; this led to the one-elite default. Current predictions: default beats random search; pure age-based loses its best (success_best_ever >> success); raw roulette is weake
+  results: {'smooth bowl, noise 0.002': {'GA default (age + 1 elite)': {'median_regret': 0.00019262198092317995, 'mean_regret': 0.0005445895426165992, 'success': 0.845, 'success_best_ever': 0.845, 'mean_unique_evals': 87.3, 'final_unique_pheno': 9.93, 'mean_curve': [0.95447, 0.95553, 0.95681, 0.95812, 0.95889,
+    (ga_ablation: 18.6s)
+--- ga_track
+  prediction: if the optimum moves (B* in {16, 45, 200, 700, 1024}, best act changes), the GA's pick moves with it: median |log2 B_found - log2 B*| < 0.3 and the right activation in > 90% of 40 runs, also at the boundaries 16 and 1024
+  rows: [{'Bstar': 16, 'act': 'relu', 'median_abs_log2_err': 0.0, 'q90_abs_log2_err': 0.32896702767650254, 'act_correct': 1.0, 'median_found_B': 16.0}, {'Bstar': 16, 'act': 'sigmoid', 'median_abs_log2_err': 0.0, 'q90_abs_log2_err': 0.16992500144231215, 'act_correct': 1.0, 'median_found_B': 16.0}, {'Bstar': 
+  worst_median_log2_err: 0.038553208388285576
+  min_act_correct: 1.0
+    (ga_track: 1.8s)

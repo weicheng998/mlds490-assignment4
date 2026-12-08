@@ -1,0 +1,50 @@
+{
+ "best": {
+  "B": 16,
+  "act": "relu",
+  "fitness": 0.9681707375883559
+ },
+ "length_scale": [
+  2.9907911735699173,
+  1.3121678948724345,
+  2.779300005827055,
+  7325.662694680297
+ ],
+ "method": "bo",
+ "name": "bo_s0",
+ "seed": 0,
+ "train_seed": 0,
+ "settings": {
+  "n_init": 5,
+  "n_iter": 35,
+  "space": "log2",
+  "kernel": "ard",
+  "alpha": 0.05,
+  "acq": "ucb",
+  "kappa": 2.576
+ },
+ "protocol": {
+  "lr": 0.05,
+  "momentum": 0.9,
+  "patience": 10,
+  "min_delta": 0.0001,
+  "max_epochs": 3000,
+  "hidden": 128,
+  "dedupe": true
+ },
+ "pid": "0c659be5",
+ "data": {
+  "n_raw": 9517,
+  "n_dup_removed": 20,
+  "n_dup_label_conflict": 0,
+  "n_train": 7597,
+  "n_val": 1900
+ },
+ "gpu": "NVIDIA GeForce GTX 1080",
+ "n_evaluations": 40,
+ "n_unique_trained": 10,
+ "best_epoch": 11,
+ "best_steps": 5214,
+ "wall_total": 158.5,
+ "train_wall_sum": 122.2
+}

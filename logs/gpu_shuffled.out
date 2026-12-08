@@ -1,0 +1,5 @@
+/nfs/home/kgh4513/.conda/envs/myenv/lib/python3.11/site-packages/torch/cuda/__init__.py:1174: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+/nfs/home/kgh4513/mlds_a4/automl/bo.py:45: UserWarning: Non-float parameters are experimental and may not work as expected. Exercise caution when using them and please report any issues you encounter.
+  opt = BayesianOptimization(f=f, pbounds=pbounds, acquisition_function=af, random_state=seed,
+done shuffled

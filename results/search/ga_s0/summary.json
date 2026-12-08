@@ -1,0 +1,49 @@
+{
+ "best": {
+  "B": 17,
+  "act": "relu",
+  "fitness": 0.9687805293444381,
+  "id": 86
+ },
+ "n_repaired": 0,
+ "n_individuals": 132,
+ "method": "ga",
+ "name": "ga_s0",
+ "seed": 0,
+ "train_seed": 0,
+ "settings": {
+  "pop_size": 12,
+  "lifespan": 3,
+  "generations": 30,
+  "pc": 0.9,
+  "pm": 0.09090909090909091,
+  "scaling": "window",
+  "eps": 0.1,
+  "act_code": "ternary",
+  "elitism": true
+ },
+ "protocol": {
+  "lr": 0.05,
+  "momentum": 0.9,
+  "patience": 10,
+  "min_delta": 0.0001,
+  "max_epochs": 3000,
+  "hidden": 128,
+  "dedupe": true
+ },
+ "pid": "0c659be5",
+ "data": {
+  "n_raw": 9517,
+  "n_dup_removed": 20,
+  "n_dup_label_conflict": 0,
+  "n_train": 7597,
+  "n_val": 1900
+ },
+ "gpu": "NVIDIA GeForce GTX 1080",
+ "n_evaluations": 132,
+ "n_unique_trained": 96,
+ "best_epoch": 12,
+ "best_steps": 5352,
+ "wall_total": 577.8,
+ "train_wall_sum": 1106.6
+}

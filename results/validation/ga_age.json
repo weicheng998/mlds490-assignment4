@@ -1,0 +1,60 @@
+{
+ "prediction": "age-based survivor selection: population size is constant; every individual that dies lived exactly L = 3 generations after its birth generation (initial ones: 3 minus their staggered start age), regardless of fitness; even a super-fit individual (fitness 1.0 vs 0.95) dies on schedule; with the one-elite rule (my default) only the current best can live longer",
+ "pop_sizes": [
+  12
+ ],
+ "max_age_seen": 2,
+ "lifetime_counts": [
+  0,
+  200,
+  200,
+  5600
+ ],
+ "lifetime_counts_elitism": [
+  0,
+  200,
+  1262,
+  4418,
+  22,
+  21,
+  15,
+  15,
+  11,
+  9,
+  3,
+  4,
+  3,
+  4,
+  1,
+  0,
+  2,
+  3,
+  0,
+  2,
+  1,
+  2,
+  0,
+  0,
+  1,
+  1
+ ],
+ "superfit_alive_in_gens": [
+  0,
+  1
+ ],
+ "superfit_alive_in_gens_elitism": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ]
+}

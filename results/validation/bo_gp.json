@@ -1,0 +1,28 @@
+{
+ "prediction": "with alpha ~ 0 the GP interpolates the 8 observations (max error < 1e-3 of the F1 range) and its std is ~0 there and larger far away; a big alpha smooths (larger fit error); UCB with kappa = 0 proposes the argmax of the GP mean (near the true optimum B*=128 relu), kappa = 1000 the argmax of the std",
+ "y_range": 0.016000000000000014,
+ "max_fit_err_alpha_1e6": 1.3705473644876065e-08,
+ "max_fit_err_alpha_05": 0.00321103640330056,
+ "std_at_data_max": 6.795906597023495e-06,
+ "std_grid_max": 0.006750005048570133,
+ "argmax_mean": [
+  74,
+  "relu"
+ ],
+ "argmax_std": [
+  16,
+  "sigmoid"
+ ],
+ "suggest_kappa0": [
+  74,
+  "relu"
+ ],
+ "suggest_kappa1000": [
+  16,
+  "sigmoid"
+ ],
+ "true_opt": [
+  128,
+  "relu"
+ ]
+}
