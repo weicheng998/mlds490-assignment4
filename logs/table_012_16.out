@@ -4,3 +4,22 @@
   40/454 tanh B=42 seed=0 f1=0.9581 ep=36 wall=9.5s
   60/454 sigmoid B=291 seed=0 f1=0.9500 ep=441 wall=23.4s
   80/454 sigmoid B=192 seed=0 f1=0.9538 ep=348 wall=25.7s
+  100/454 sigmoid B=53 seed=0 f1=0.9564 ep=135 wall=29.4s
+  120/454 relu B=464 seed=0 f1=0.9531 ep=154 wall=6.5s
+  140/454 tanh B=599 seed=0 f1=0.9508 ep=262 wall=8.7s
+  160/454 sigmoid B=434 seed=1 f1=0.9474 ep=501 wall=20.9s
+  180/454 sigmoid B=364 seed=1 f1=0.9468 ep=501 wall=23.1s
+  200/454 tanh B=30 seed=1 f1=0.9601 ep=33 wall=13.0s
+  220/454 relu B=987 seed=1 f1=0.9564 ep=327 wall=9.6s
+  240/454 relu B=367 seed=1 f1=0.9544 ep=110 wall=5.4s
+  260/454 sigmoid B=517 seed=1 f1=0.9480 ep=795 wall=29.1s
+  280/454 tanh B=615 seed=1 f1=0.9497 ep=301 wall=9.8s
+  300/454 relu B=112 seed=1 f1=0.9580 ep=50 wall=5.6s
+  320/454 relu B=61 seed=2 f1=0.9645 ep=40 wall=8.1s
+  340/454 relu B=276 seed=2 f1=0.9541 ep=107 wall=6.0s
+  360/454 relu B=850 seed=2 f1=0.9531 ep=271 wall=8.1s
+  380/454 tanh B=512 seed=2 f1=0.9550 ep=278 wall=9.6s
+  400/454 tanh B=468 seed=2 f1=0.9550 ep=278 wall=11.5s
+  420/454 sigmoid B=522 seed=2 f1=0.9495 ep=705 wall=24.6s
+  440/454 relu B=131 seed=2 f1=0.9574 ep=54 wall=4.9s
+[sweep mlds-deepdish4_16] done

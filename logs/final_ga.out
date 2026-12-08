@@ -1,0 +1,5 @@
+{'seed': 0, 'test_f1': 0.9770911924251625, 'test_acc': 0.977121114730835, 'test_loss': 0.13457204638718423, 'test_f1_without_overlap': 0.9769926491021675, 'epochs': 12, 'steps': 6696, 'wall': 8.142}
+{'seed': 1, 'test_f1': 0.9754300874290105, 'test_acc': 0.9752144813537598, 'test_loss': 0.1295476427978283, 'test_f1_without_overlap': 0.9753085921481448, 'epochs': 12, 'steps': 6696, 'wall': 7.793}
+{'seed': 2, 'test_f1': 0.9673820523960656, 'test_acc': 0.9675881862640381, 'test_loss': 0.13160803024830195, 'test_f1_without_overlap': 0.9672419371650398, 'epochs': 12, 'steps': 6696, 'wall': 7.981}
+{'seed': 3, 'test_f1': 0.9760119661640335, 'test_acc': 0.9761677980422974, 'test_loss': 0.11031109543501251, 'test_f1_without_overlap': 0.9759081259124813, 'epochs': 12, 'steps': 6696, 'wall': 7.678}
+{'seed': 4, 'test_f1': 0.9739812975928971, 'test_acc': 0.9742612242698669, 'test_loss': 0.12094843512608734, 'test_f1_without_overlap': 0.9738499364938376, 'epochs': 12, 'steps': 6696, 'wall': 7.752}

@@ -1,21 +1,29 @@
 
 # Checks of the black box and of the final training
 
-![**Checks on the real task.** (a) Same training runs, stopping rule replayed with patience 10 (used) and 50; colour = activation; band = ±1 seed SD. (b) F1 vs B when the learning rate grows with B (lr = 0.05·B/64, solid) compared with the fixed lr 0.05 (dashed, landscape). (c) Validation F1 (5 seeds, mean ± SD) for three ways to decide the training length; "same # steps" is the rule I use for the final models.](../results/figures/fig5_checks.png){width=100%}
+![**Checks on the real task.** (a) Same training runs, stopping rule replayed with patience 10 (used) and 50; colour = activation; band = ±1 seed SD. (b) F1 vs B when the learning rate grows with B (lr = 0.05·B/64, solid, 2 seeds) compared with the fixed lr 0.05 (dashed, landscape). (c) Validation F1 (5 seeds, mean ± SD) for three ways to decide the training length; "same # epochs" is the rule I use for the final models.](../results/figures/fig5_checks.png){width=100%}
 
 **Is "convergence" really converged?** I retrained 75 configurations (25 log-spaced B × 3 activations, seed 0) with
-patience 50 instead of 10. Because the stopping rule only looks at the logged curve, I can replay patience 10 on the
-*same* run. The F1 changed in {{val|patience|frac_changed:.0%}} of the configurations. The mean change was
-{{val|patience|mean_gain_p50_minus_p10:+.4f}} (max {{val|patience|max_gain:+.4f}}), which is small compared with
-the seed SD of {{noise_sd_median:.4f}}. The ranking stayed almost the same (Spearman
-{{val|patience|spearman_p10_p50:.3f}}). Training took {{val|patience|mean_epochs_p50:.0f}} instead of
-{{val|patience|mean_epochs_p10:.0f}} epochs on average (Fig. 5a). So I think patience 10 is close enough to
-convergence for this comparison.
+patience 50 instead of 10. The stopping rule only looks at the logged curve, so I can replay patience 10 on the *same*
+run. I had predicted that the difference would be much smaller than the seed SD. **This was only partly true.** The
+mean gain is {{val|patience|mean_gain_p50_minus_p10:+.4f}} (max {{val|patience|max_gain:+.4f}}; Spearman
+{{val|patience|spearman_p10_p50:.2f}}), and it is not spread evenly (Fig. 5a). For ReLU and tanh with B ≤ 91,
+{{patience_analysis|n_zero_gain_relu_tanh_B_le_91}} of {{patience_analysis|n_relu_tanh_B_le_91}} configurations did not
+change at all. The gain is concentrated in large B ({{patience_analysis|gain_largeB:+.4f}} for B ≥ 512 vs
+{{patience_analysis|gain_smallB:+.4f}} for B ≤ 45) and in sigmoid ({{patience_analysis|gain_by_act|sigmoid:+.4f}}).
+These are the slow learners, whose validation loss can stay flat for 10 epochs and then improve again. So my
+black box makes the slope against large B (and sigmoid) somewhat steeper than it really is. The optimum does not
+move: with patience 50 the best is still {{patience_analysis|best_p50|act}}, B = {{patience_analysis|best_p50|B}}
+(F1 {{patience_analysis|best_p50|f1:.4f}}; next {{patience_analysis|second_p50|act}}, B =
+{{patience_analysis|second_p50|B}}). I kept patience 10 as the definition, because GA and BO had already optimised
+it, but I think the *size* of the small-B advantage in Fig. 1 is a bit overstated.
 
-**Why does small B win?** My hypothesis was that the SGD noise scale lr/B acts as a regulariser. If that is true, then
-scaling lr with B (so lr/B is constant) should remove most of the small-B advantage. Fig. 5b fits this picture only
-partly: {{lrscale_text}} I am not fully sure how to read this. One possible reason is that with lr $\propto$ B the large-B
-runs get a very large step size (lr = 0.8 at B = 1024), which may cost something on its own.
+**Why does small B win?** My hypothesis was that the SGD noise scale lr/B acts as a regulariser. If that is true,
+scaling lr with B (lr = 0.05·B/64, so lr/B is the same for every B) should remove most of the small-B advantage.
+Fig. 5b (2 seeds per point) agrees with this: {{lrscale_text}} The curves are roughly flat, and B = 16 is now *worse*
+than with the fixed lr, because its lr drops to 0.0125. So I think "small B wins" here really means "a larger lr/B
+wins" for this fixed learning rate. Tuning B with a fixed lr is partly tuning the noise scale. This rests on only 2
+seeds per point, so I see it as a hint, not a proof.
 
 **How long to train the final model (no validation set left).** I decided this with a simulation that does not
 touch the test set. I split the 80% training part again (80/20, another seed) and early-stopped on this inner split to

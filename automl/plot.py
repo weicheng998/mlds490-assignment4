@@ -112,7 +112,7 @@ def fig_landscape(A):
         gap[name] = float(np.nanmax(smooth_logB(mean3[a])))
     sd_med = float(np.nanmedian(sd3))
     ax[1].axhline(sd_med, color="k", ls="--", lw=0.8)
-    ax[1].text(20, sd_med * 1.04, f"median SD {sd_med:.4f}", fontsize=7)
+    ax[1].text(420, sd_med * 0.80, f"median SD\n{sd_med:.4f}", fontsize=7)
     ax[1].set_xscale("log", base=2)
     ax[1].set_xlabel("B")
     ax[1].set_ylabel("SD of F1 over 3 training seeds")
@@ -218,7 +218,7 @@ def fig_ga(mean3):
     ax1.set_yscale("log", base=2)
     ax1.set_xlabel("generation")
     ax1.set_ylabel("B (log scale)")
-    ax1.set_title("genealogy (size = age, opacity = fitness)")
+    ax1.set_title("genealogy (size: age, shade: fitness)")
     ax1.legend([Line2D([], [], marker="o", ls="", color=COL[a]) for a in ACTS], ACTS, frameon=False, ncol=3,
                loc="upper right", fontsize=6.5)
     label(ax1, "b")
@@ -312,6 +312,8 @@ def fig_bo(mean3):
     axr.plot(it, best, color="k", lw=1)
     axr.set_ylabel("best F1 so far", fontsize=7)
     axr.tick_params(labelsize=6)
+    from matplotlib.ticker import MaxNLocator
+    axr.yaxis.set_major_locator(MaxNLocator(4))
     axr.grid(False)
     label(ax0, "a")
     ax1 = fig.add_subplot(gs[1])
@@ -420,6 +422,8 @@ def fig_validation():
 
 def fig_compare():
     rp = J("validation/replay.json")
+    ind = rp.get("independent_seeds", [1, 2])
+    it = f"{ind[0]}-{ind[-1]}"
     fig, ax = plt.subplots(1, 2, figsize=(7.2, 2.5), gridspec_kw=dict(width_ratios=[1.2, 1]))
     sty = {"GA (default: age + 1 elite)": ("k", "-"), "GA pure age-based": ("k", ":"),
            "BO (mine: log2 B, ARD, UCB)": ("tab:purple", "-"), "BO EI": ("tab:purple", "--"),
@@ -437,9 +441,9 @@ def fig_compare():
     ax[0].axhline(rp["exhaustive_seed0"]["ind"], color="tab:green", lw=1, ls="--", label="exhaustive search (3027)")
     ax[0].set_xscale("log")
     ax[0].set_xlabel("distinct configurations trained (cost)")
-    ax[0].set_ylabel("F1 of current pick on unseen seeds 1-2")
-    ax[0].set_title("replay on the measured landscape: 100 runs per method, median (+ IQR)")
-    ax[0].legend(frameon=False, fontsize=6, loc="lower right")
+    ax[0].set_ylabel(f"F1 of pick on unseen seeds {it}")
+    ax[0].set_title("100 replays per method: median (+ IQR)")
+    ax[0].legend(frameon=True, framealpha=0.9, edgecolor="none", fontsize=5.8, ncol=2, loc="lower right")
     label(ax[0], "a")
     # where the picks land (non-standard: pick distribution on the landscape)
     ms = [m for m in ["GA (default: age + 1 elite)", "GA pure age-based", "BO (mine: log2 B, ARD, UCB)", "BO EI",
@@ -459,12 +463,14 @@ def fig_compare():
     ax[1].set_xscale("log", base=2)
     ax[1].set_xlim(14, 2600)
     ax[1].set_xlabel("B of the pick (dot size = how many of 100 runs; 6 most common)")
-    ax[1].set_title("where the 100 picks land (right: mean F1 on seeds 1-2)")
+    ax[1].set_title(f"where picks land (right: mean F1, seeds {it})")
     label(ax[1], "b")
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "fig6_compare.png"), dpi=200, bbox_inches="tight")
     plt.close(fig)
     S["replay"] = {k: v for k, v in rp.items() if k != "methods"}
+    ind = rp.get("independent_seeds", [1, 2])
+    S["ind_seeds_text"] = f"{ind[0]}–{ind[-1]}" if len(ind) > 1 else str(ind[0])
     S["replay"]["methods"] = {m: {k: v for k, v in r.items() if not k.startswith("curve")} for m, r in rp["methods"].items()}
 
 
@@ -494,7 +500,7 @@ def fig_checks(A):
         ax[1].set_xscale("log", base=2)
         ax[1].set_xlabel("B")
         ax[1].set_ylabel("validation macro-F1")
-        ax[1].set_title("lr = 0.05·B/64 (solid) vs fixed lr 0.05 (dashed)")
+        ax[1].set_title("lr ∝ B (solid) vs fixed lr (dashed)")
         ax[1].legend(frameon=False, fontsize=6)
     # rule check / final
     rules = sorted(glob.glob(os.path.join(RESULTS, "final", "rule_*.json")))
@@ -505,13 +511,15 @@ def fig_checks(A):
             for j, key in enumerate(["val_f1_early_stopping", "val_f1_same_steps", "val_f1_same_epochs"]):
                 ax[2].errorbar(k + (j - 1) * 0.22, r[key + "_mean"], yerr=r[key + "_sd"], fmt="o", ms=3,
                                color=["k", "tab:blue", "tab:orange"][j],
-                               label=["early stopping (reference)", "same # steps (used)", "same # epochs"][j] if k == 0 else None)
+                               label=["early stopping (reference)", "same # steps", "same # epochs (used)"][j] if k == 0 else None)
             labels.append(f"{r['act']}\nB={r['B']}")
         ax[2].set_xticks(range(len(rules)))
         ax[2].set_xticklabels(labels)
         ax[2].set_ylabel("validation macro-F1 (5 seeds)")
-        ax[2].set_title("how long to train without a val. set?")
-        ax[2].legend(frameon=False, fontsize=6)
+        ax[2].set_title("final training length")
+        ax[2].legend(frameon=False, fontsize=5.5, loc="lower center")
+        lo_ = ax[2].get_ylim()
+        ax[2].set_ylim(lo_[0] - 0.006, lo_[1])
     for i, a_ in enumerate(ax):
         label(a_, "abc"[i])
     fig.tight_layout()
@@ -530,6 +538,21 @@ def collect_validation():
             for k in [k for k in r if "curve" in k]:
                 r.pop(k)
         S.setdefault("final", {})[os.path.basename(p)[:-5]] = d
+    if "patience" in V:
+        rows = V["patience"]["rows"]
+        g = lambda r: r["f1_p50"] - r["f1_p10"]
+        b10 = max(rows, key=lambda r: r["f1_p10"])
+        b50 = max(rows, key=lambda r: r["f1_p50"])
+        second50 = sorted(rows, key=lambda r: -r["f1_p50"])[1]
+        S["patience_analysis"] = dict(
+            best_p10=dict(act=b10["act"], B=b10["B"], f1=b10["f1_p10"]),
+            best_p50=dict(act=b50["act"], B=b50["B"], f1=b50["f1_p50"]),
+            second_p50=dict(act=second50["act"], B=second50["B"], f1=second50["f1_p50"]),
+            gain_smallB=float(np.mean([g(r) for r in rows if r["B"] <= 45])),
+            gain_largeB=float(np.mean([g(r) for r in rows if r["B"] >= 512])),
+            gain_by_act={a: float(np.mean([g(r) for r in rows if r["act"] == a])) for a in ACTS},
+            n_zero_gain_relu_tanh_B_le_91=int(sum(g(r) == 0 for r in rows if r["act"] != "sigmoid" and r["B"] <= 91)),
+            n_relu_tanh_B_le_91=int(sum(1 for r in rows if r["act"] != "sigmoid" and r["B"] <= 91)))
     S["data"] = J("data/stats.json")
     S["protocol"] = PROTOCOL
     # live-vs-table: same config & seed, different GPU / process
@@ -559,8 +582,8 @@ def make_texts():
             if (a, B) in seen and first_rep is None and all((x[0], x[1]) in seen for x in pr[i - 1:]):
                 first_rep = i
                 break
+            parts.append(f"{i}: {a} {B} {f:.4f}" + (" (repeat)" if (a, B) in seen else ""))
             seen.add((a, B))
-            parts.append(f"{i}: {a} {B} {f:.4f}")
         txt = "; ".join(parts)
         if first_rep:
             a, B, f = pr[first_rep - 1]
@@ -572,7 +595,8 @@ def make_texts():
         l = S["val"]["lrscale"]["f1_by_act_B"]
         rows = []
         for a in ACTS:
-            rows.append(f"{a} {l[a]['16']:.4f} (B = 16) vs {l[a]['1024']:.4f} (B = 1024)")
+            v = [l[a][k] for k in l[a]]
+            rows.append(f"{a} {l[a]['16']:.4f} at B = 16, {l[a]['1024']:.4f} at B = 1024, range {min(v):.4f}–{max(v):.4f}")
         S["lrscale_text"] = "with lr $\\propto$ B the F1 is " + "; ".join(rows) + "."
     rules = {k: v for k, v in S.get("final", {}).items() if k.startswith("rule_")}
     if rules:
@@ -583,6 +607,35 @@ def make_texts():
                      f"{r['val_f1_same_steps_sd']:.4f}, same epochs {r['val_f1_same_epochs_mean']:.4f} ± "
                      f"{r['val_f1_same_epochs_sd']:.4f}")
         S["rule_text"] = "; ".join(t) + "."
+    if "ga" in S and "bo" in S:
+        g, b = S["ga"], S["bo"]
+        d = abs(g["best_mean3"] - b["best_mean3"])
+        sd = S["noise_sd_median"]
+        same = (g["best"]["act"] == b["best"]["act"])
+        t = (f"{'Both chose the same activation' if same else 'They chose different activations'} and batch sizes "
+             f"{'next to each other' if abs(g['best']['B'] - b['best']['B']) <= 3 else 'that differ'}. On the "
+             f"{S['n_seeds']}-seed mean landscape the two picks score {g['best_mean3']:.4f} (GA) and {b['best_mean3']:.4f} "
+             + (f"(BO), a difference of {d:.5f}, " if d >= 5e-5 else "(BO), a difference below 0.0001, ") + f"{'much smaller' if d < sd / 2 else ('smaller' if d < sd else 'larger')} than the seed SD of {sd:.4f}. ")
+        fg, fb = S.get("final", {}).get("final_ga"), S.get("final", {}).get("final_bo")
+        if fg and fb:
+            t += (f"The test F1 of the final models is {fg['test_f1_mean']:.4f} ± {fg['test_f1_sd']:.4f} (GA) and "
+                  f"{fb['test_f1_mean']:.4f} ± {fb['test_f1_sd']:.4f} (BO); without the {fg['n_test_overlap']} test images "
+                  f"that also occur in the training pool, {np.mean([r['test_f1_without_overlap'] for r in fg['rows']]):.4f} and "
+                  f"{np.mean([r['test_f1_without_overlap'] for r in fb['rows']]):.4f}. ")
+        t += ("So I think the two methods found the same answer, and the remaining difference is noise. Cost was "
+              f"different: the GA trained {g['n_unique_trained']} distinct configurations in {g['wall_total_min']:.0f} min, the BO "
+              f"{b['n_unique']} in {b['wall_total_min']:.0f} min (same GPU).")
+        S["compare_text"] = t
+    if "replay" in S:
+        m = S["replay"]["methods"]
+        def row(k, short):
+            r = m[k]
+            return (f"{short}: mean score {r['ind_mean']:.4f}, median percentile {r['ind_pct_median']:.1%} of all 3027, "
+                    f"{r['n_unique_mean']:.0f} distinct trainings, ReLU in {r['act_freq']['relu']:.0%} of runs")
+        keys = [("GA (default: age + 1 elite)", "GA (mine)"), ("GA pure age-based", "pure age-based GA"),
+                ("BO (mine: log2 B, ARD, UCB)", "BO (mine)"), ("BO package default", "BO with package defaults"),
+                ("random search (40)", "random search with 40"), ("random search (80)", "random search with 80")]
+        S["replay_text"] = "Results over 100 runs each: " + "; ".join(row(k, sh) for k, sh in keys if k in m) + "."
     ab = S.get("val", {}).get("ga_ablation", {}).get("results", {})
     for f, res in ab.items():
         for k in list(res):
@@ -594,6 +647,7 @@ def main():
     os.makedirs(FIG, exist_ok=True)
     A, gpus = load_compact()
     S["table_gpus"] = gpus
+    S["n_table_runs"] = int(sum(gpus.values()))
     mean3, sd3 = fig_landscape(A)
     import traceback
     for name, fn in [("ga", lambda: fig_ga(mean3)), ("bo", lambda: fig_bo(mean3)), ("val", fig_validation), ("compare", fig_compare),

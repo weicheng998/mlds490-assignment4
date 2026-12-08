@@ -19,7 +19,8 @@ Started Tue 2026-12-08 13:47 CST. Due Fri 2026-12-11 17:00 CST (no late days). T
 | D11 | GA survivor selection = age-based (lifespan 3, population 12, 4 children per generation) **plus one elite** | with pure age-based replacement the "best of the last generation" often lost the best config found; on synthetic functions pure age lost to random search, with one elite it beat it (validate ga_ablation) |
 | D12 | Roulette on windowed fitness (f − min + 0.1·range) | raw F1 values are all ≈ 0.95 → best/worst selection ratio 1.02 (almost uniform) |
 | D13 | BO: bayes_opt 3.4.0, B as float log2 B ∈ [4, 10] (rounded in the objective), act as CategoricalParameter, ARD Matern 2.5, alpha 0.05, UCB κ = 2.576, 5 random + 35 guided probes, allow_duplicate_points | the package's own int B + isotropic kernel loses the activation effect (validate bo_scale, bo_synth); log2 matches how F1 changes with B |
-| D14 | Final model: train on train+val for the median `best_steps` (SGD updates) of the chosen config over the logged seeds | no validation set is left; checked on a nested split against "same epochs" and early stopping (final --mode rule) |
+| D14 | Final model: train on train+val for the median best epoch (seeds 0-2) x batches per epoch of train+val ("same number of epochs") | no validation set is left. Planned "same number of steps", but the nested-split check (final --mode rule, validation data only) gave 0.962 vs 0.965 for "same epochs" on both chosen configs, so I switched before any test evaluation |
+| D16 | Keep patience 10 as the black-box definition after the patience-50 check | GA/BO had already optimised it; the optimum is the same under patience 50; the bias (against large B / sigmoid) is reported |
 | D15 | Final test F1 over 5 training seeds; report mean ± SD and seed 0 | the test F1 of one seed is noisy (≈ 0.003 SD on validation) |
 
 ## Compute

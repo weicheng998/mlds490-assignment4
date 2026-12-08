@@ -7,7 +7,7 @@ I tune the mini-batch size B ∈ [16, 1024] and the hidden activation ∈ {ReLU,
 MLP (784 → 128 → 10) trained by mini-batch SGD on the digit subset (labels 0–9) of the Assignment 3 FEMNIST data.
 The fitness is the validation macro-F1 at convergence. Part 1 is a Genetic Algorithm written from scratch
 (`automl/ga.py`); Part 2 uses the `bayesian-optimization` package 3.4.0 (`automl/bo.py`). Because the search space is
-small (3 × 1009 configurations), I also trained **every** configuration with 3 seeds (the "landscape"), which lets
+small (3 × 1009 configurations), I also trained **every** configuration with several seeds (the "landscape"), which lets
 me check whether the GA and the BO really found the good region. Main numbers are in `results/summary.json`
 and in the report.
 
@@ -90,21 +90,21 @@ Laptop ↔ cluster: `scripts/sync_up.sh` (code + data), `scripts/remote.sh <host
 
 "Prediction" was written before the run. Where a prediction failed, the report says so and what I changed.
 
-| test (command) | what it does | prediction (expected result) |
-|---|---|---|
-| `validate ga_roulette` | 200k spins on known weights; all-zero, single-nonzero and NaN fitness; selection pressure for 12 F1 values in [0.950, 0.968] | frequencies = w/Σw (χ² p > 0.01); zero weight never picked; all-zero → uniform; raw F1 → best/worst ≈ 1.02 (no pressure), window → 11 |
-| `validate ga_encoding` | all 2^10 B codes, Gray adjacency, round trips, repair of the invalid 2-bit act code | every code valid, B ∈ [16, 1024] incl. both ends; any B within 0.4 % of a reachable one; act 1/3 each after repair |
-| `validate ga_flat` | GA on a constant function, 3000 runs × 60 generations, one individual per run | no drift: act 1/3 each, B code uniform. (2-bit act code: drifts to ReLU — this test found that bias) |
-| `validate ga_track` | move the optimum (B* ∈ {16, 45, 200, 700, 1024}, best act varies), 40 runs each | pick follows: median \|log2 B − log2 B*\| < 0.3, right act > 90 %, also at the boundaries |
-| `validate ga_age` | lifetimes of all individuals; a "super-fit" individual | every individual lives exactly 3 generations (pure age); only the elite can live longer |
-| `validate ga_ablation` | 200 runs per variant on two F1-like functions: default, pure age, raw roulette, uniform parents, no mutation, no crossover; random search with the same number of distinct evaluations | default beats random search; no mutation collapses diversity; uniform parents worse than roulette |
-| `validate bo_synth` | 5 synthetic functions (interior / boundary optimum, activation-only, noisy) × 4 BO variants + random, 30 runs | my BO ≥ package default ≥ random; all proposals valid integers / categories |
-| `validate bo_gp` | GP on 8 known points; UCB with κ = 0 vs κ = 1000 | interpolates (error ≈ 0) with α ≈ 0; κ = 0 → argmax of mean; κ = 1000 → argmax of std |
-| `validate bo_scale` | activation effect 0.02 at every B; GP with raw int B + package kernel vs log2 B + ARD | package kernel loses the activation effect; mine recovers ≈ 0.02 |
-| `validate batching` | count how often each sample is used (B = 1000, n = 7597, 200 epochs); B > n; B = n | all batches exactly B; uses ≈ 184 ± Binomial SD; B > n → one full batch |
-| `validate metric` | own macro-F1 vs sklearn on 300 random cases incl. missing classes | identical (≤ 1e-12) |
-| `gputests shuffled` | BO + random configs with shuffled training labels | every F1 ≲ 0.1 (chance); nothing "found" |
-| `gputests patience` | 75 configs with patience 50; replay the stopping rule with patience 5…50 | F1 with patience 10 ≈ patience 50 (difference ≪ seed SD), ranking kept |
-| `gputests lrscale` | lr ∝ B (constant lr/B) | the small-B advantage shrinks (flatter F1 vs B) |
-| `final --mode rule` | nested split: train length chosen without a validation set (same steps / same epochs) vs early stopping | all within seed noise |
-| `replay` | GA/BO/random 100× on the measured landscape, picks scored on unseen seeds 1–2 | GA and BO picks in the top few % of all 3027 configs and ≥ random search at equal cost |
+| test (command) | what it does | prediction (expected result) | outcome |
+|---|---|---|---|
+| `validate ga_roulette` | 200k spins on known weights; all-zero, single-nonzero and NaN fitness; selection pressure for 12 F1 values in [0.950, 0.968] | frequencies = w/Σw (χ² p > 0.01); zero weight never picked; all-zero → uniform; raw F1 → best/worst ≈ 1.02 (no pressure), window → 11 | passed |
+| `validate ga_encoding` | all 2^10 B codes, Gray adjacency, round trips, repair of the invalid 2-bit act code | every code valid, B ∈ [16, 1024] incl. both ends; any B within 0.4 % of a reachable one; act 1/3 each after repair | passed |
+| `validate ga_flat` | GA on a constant function, 3000 runs × 60 generations, one individual per run | no drift: act 1/3 each, B code uniform. (2-bit act code: drifts to ReLU — this test found that bias) | ternary code: passed (p = 0.67). 2-bit code: ReLU 0.409 (p = 1.5e-18), so I switched to the ternary code |
+| `validate ga_track` | move the optimum (B* ∈ {16, 45, 200, 700, 1024}, best act varies), 40 runs each | pick follows: median \|log2 B − log2 B*\| < 0.3, right act > 90 %, also at the boundaries | passed (worst median log2 error 0.039, act 100 %) |
+| `validate ga_age` | lifetimes of all individuals; a "super-fit" individual | every individual lives exactly 3 generations (pure age); only the elite can live longer | passed |
+| `validate ga_ablation` | 200 runs per variant on two F1-like functions: default, pure age, raw roulette, uniform parents, no mutation, no crossover; random search with the same number of distinct evaluations | default beats random search; no mutation collapses diversity; uniform parents worse than roulette | partly failed: pure age-based GA lost to random search (0.335 vs 0.605), so I added one elite; raw roulette ≈ window once the elite is there |
+| `validate bo_synth` | 5 synthetic functions (interior / boundary optimum, activation-only, noisy) × 4 BO variants + random, 30 runs | my BO ≥ package default ≥ random; all proposals valid integers / categories | passed (noisy: mine 0.83, package default 0.73, random 0.50) |
+| `validate bo_gp` | GP on 8 known points; UCB with κ = 0 vs κ = 1000 | interpolates (error ≈ 0) with α ≈ 0; κ = 0 → argmax of mean; κ = 1000 → argmax of std | passed |
+| `validate bo_scale` | activation effect 0.02 at every B; GP with raw int B + package kernel vs log2 B + ARD | package kernel loses the activation effect; mine recovers ≈ 0.02 | passed (package kernel gap 0.000, mine 0.020) |
+| `validate batching` | count how often each sample is used (B = 1000, n = 7597, 200 epochs); B > n; B = n | all batches exactly B; uses ≈ 184 ± Binomial SD; B > n → one full batch | passed (SD 3.83 vs Binomial 3.81) |
+| `validate metric` | own macro-F1 vs sklearn on 300 random cases incl. missing classes | identical (≤ 1e-12) | passed (max diff 2.8e-17) |
+| `gputests shuffled` | BO + random configs with shuffled training labels | every F1 ≲ 0.1 (chance); nothing "found" | passed (max F1 0.086) |
+| `gputests patience` | 75 configs with patience 50; replay the stopping rule with patience 5…50 | F1 with patience 10 ≈ patience 50 (difference ≪ seed SD), ranking kept | partly failed: mean gain +0.002, but up to +0.011 at large B / sigmoid; best config unchanged |
+| `gputests lrscale` | lr ∝ B (constant lr/B) | the small-B advantage shrinks (flatter F1 vs B) | passed (curve flat, 0 diverged) |
+| `final --mode rule` | nested split: train length chosen without a validation set (same steps / same epochs) vs early stopping | all within seed noise | failed for 'same steps' (−0.006); 'same epochs' closer, so I use it |
+| `replay` | GA/BO/random 100× on the measured landscape, picks scored on unseen seeds 1–2 | GA and BO picks in the top few % of all 3027 configs and ≥ random search at equal cost | see report Sec. 4 |

@@ -34,6 +34,6 @@ GPU implementation; it matches `sklearn` to {{val|metric|max_abs_diff:.0e}} on 3
 classes are missing.
 
 **The full landscape.** The space has only 3 × 1009 = 3027 configurations, so I trained *all* of them with
-seeds 0, 1 and 2 (9081 runs, {{wall_total_hours:.1f}} GPU-hours on GTX 1080 and RTX A6000 cards). Figure 1 shows
+{{n_seeds}} seeds ({{n_table_runs}} runs, {{wall_total_hours:.1f}} GPU-hours on GTX 1080 and RTX A6000 cards). Figure 1 shows
 the result. I use it as the "ground truth" for testing the optimizers. Seed 0 is exactly the function the GA and the
-BO see. Seeds 1–2 were never seen by them, so I use them to score a pick without the winner's-curse bias.
+BO see. The other seeds were never seen by them, so I use them to score a pick without the winner's-curse bias.

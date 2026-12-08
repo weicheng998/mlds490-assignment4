@@ -1,12 +1,12 @@
 
-![**The measured landscape** (validation macro-F1 of all 3027 configurations). (a) Dots: seed 0, the function GA and BO optimise; lines: mean of 3 seeds, smoothed over neighbouring B. (b) Seed-to-seed SD (the noise floor). (c) The same mean (solid) next to the F1 after a fixed budget of 10 epochs (dotted).](../results/figures/fig1_landscape.png){width=100%}
+![**The measured landscape** (validation macro-F1 of all 3027 configurations). (a) Dots: seed 0, the function GA and BO optimise; lines: mean over seeds, smoothed over neighbouring B. (b) Seed-to-seed SD (the noise floor). (c) The same mean (solid) next to the F1 after a fixed budget of 10 epochs (dotted).](../results/figures/fig1_landscape.png){width=100%}
 
 **What the landscape says.** F1 goes down as B grows, for every activation. ReLU is best and sigmoid is worst. The
-best 3-seed mean is {{landscape_best_mean3|f1:.4f}} ({{landscape_best_mean3|act}}, B = {{landscape_best_mean3|B}}).
+best {{n_seeds}}-seed mean is {{landscape_best_mean3|f1:.4f}} ({{landscape_best_mean3|act}}, B = {{landscape_best_mean3|B}}).
 The typical seed-to-seed SD is {{noise_sd_median:.4f}}. That is about as large as the F1 difference between
 neighbouring B values, but much smaller than the gap between B ≤ 32 and B ≥ 512 (ReLU:
 {{f1_smallB_largeB|relu|small:.4f}} vs {{f1_smallB_largeB|relu|large:.4f}}). Only {{n_within_noise_of_best}}
-configurations have a 3-seed mean within the noise of the best one (all ReLU, B ≤ {{within_noise_maxB_relu}}).
+configurations have a {{n_seeds}}-seed mean within the noise of the best one (all ReLU, B ≤ {{within_noise_maxB_relu}}).
 So I think the "best region" is clear, but the "best single B" is not. Figure 1c shows why the convergence rule
 matters: after 10 epochs, small B is much further ahead (ReLU {{f1_ep10_smallB_largeB|relu|small:.4f}} vs
 {{f1_ep10_smallB_largeB|relu|large:.4f}}). My guess is that small B still wins at convergence because the SGD
@@ -32,11 +32,11 @@ elite after a test failed (see below). I run 30 generations: 12 + 30 × 4 = 132 
 ![**GA, live run on the real black box.** (a) Average and highest fitness of the population per generation (solid: my GA with one elite; dashed: pure age-based, same seed). (b) Non-standard plot: the genealogy. Every dot is an individual alive in that generation (colour = activation, size = age, opacity = fitness); grey lines join parents to children. (c) Training F1 per epoch of the final model (train + validation data), 5 training seeds, with each seed's test F1.](../results/figures/fig2_ga.png){width=100%}
 
 **Result.** The best individual of the last generation is **{{ga|best|act}}, B = {{ga|best|B}}** (validation F1
-{{ga|best|fitness:.4f}} on seed 0). Its 3-seed mean in the landscape is {{ga|best_mean3:.4f}}. Highest fitness
+{{ga|best|fitness:.4f}} on seed 0). Its {{n_seeds}}-seed mean in the landscape is {{ga|best_mean3:.4f}}. Highest fitness
 rose from {{ga|gen0_max:.4f}} (generation 0) to {{ga|last_max:.4f}}, and the population mean from
 {{ga|gen0_mean:.4f}} to {{ga|last_mean:.4f}} (Fig. 2a). In the pure age-based run the highest fitness goes *down*
-at times: the best individual simply grew old and died. Fig. 2b shows how the population moves towards small B and
-ReLU. Trained on train + validation for {{final|final_ga|steps}} SGD steps (the rule is in §5), the model reaches a
+at times: the best individual simply grew old and died. Fig. 2b shows how the population moves to small B, first with tanh and later
+with ReLU. Trained on train + validation for {{final|final_ga|steps}} SGD steps (the rule is in §5), the model reaches a
 test macro-F1 of **{{final|final_ga|test_f1_mean:.4f}} ± {{final|final_ga|test_f1_sd:.4f}}** (mean ± SD over 5
 training seeds; seed 0: {{final|final_ga|rows|0|test_f1:.4f}}).
 
@@ -68,7 +68,7 @@ This bug was invisible on the real task, where ReLU *is* best.
 *Moving optimum.* On F1-like functions $f=0.965+\text{off}(A)-0.002(\log_2 B-\log_2 B^*)^2$ with
 $B^*\in\{16,45,200,700,1024\}$ and the best activation changed each time, the pick follows the optimum. Over 40 runs
 per case, the worst median error is {{val|ga_track|worst_median_log2_err:.3f}} in $\log_2 B$ and the activation is
-right in ≥ {{val|ga_track|min_act_correct:.0%}} of runs, also at the boundaries B = 16 and 1024.
+right in at least {{val|ga_track|min_act_correct:.0%}} of runs, also at the boundaries B = 16 and 1024.
 *Age rule.* In 50 runs without the elite, every individual that died had lived exactly 3 generations (initial ones
 1–3, as planned). A "super-fit" individual (fitness 1.0 among 0.95s) also died on schedule; with the elite it
 survived all 12 generations.
@@ -83,11 +83,11 @@ p = {{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA default (age + 1 
 vs random), and on the smooth noisy function {{val|ga_ablation|results|smooth bowl, noise 0.002|GA default (age + 1 elite)|success:.2f}}
 vs {{val|ga_ablation|results|smooth bowl, noise 0.002|random search|success:.2f}}
 (p = {{val|ga_ablation|results|smooth bowl, noise 0.002|GA default (age + 1 elite)|vs_random_mannwhitney_p_less:.3f}}).
-Without mutation the population collapses to {{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA no mutation|final_unique_pheno:.1f}}
+Without mutation the final population collapses to (on average) {{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA no mutation|final_unique_pheno:.1f}}
 distinct configs and success drops to {{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA no mutation|success:.2f}}.
 One more surprise: with the elite, *uniform* parent choice (no roulette at all) is only a bit worse
 ({{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA uniform parents (no roulette)|success:.2f}}). The
-roulette clearly concentrates the population (final mean fitness
+roulette does concentrate the population (final mean fitness
 {{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA default (age + 1 elite)|final_pop_mean_fitness:.3f}} vs
 {{val|ga_ablation|results|sharp peak (c=0.05), no noise|GA uniform parents (no roulette)|final_pop_mean_fitness:.3f}}),
 but in this tiny space, "elite + mutation" already does most of the work. Removing crossover changed little. I think

@@ -14,7 +14,7 @@ normalised-$y$ units, because the package uses `normalize_y=True`), since the se
 (5) UCB with κ = 2.576 (package default), 5 random + 35 guided probes. `allow_duplicate_points=True` is needed,
 because nearby $x$ values round to the same B, and repeats are free (cache).
 
-![**BO, live run.** (a) Progress: B of each probe (colour = activation, × = repeat of an earlier configuration) and the best F1 so far (black line, right axis). (b) The GP at the end (mean ± 2 sd) against the measured landscape (dashed: 3-seed mean), dots = probes. (c) Training F1 per epoch of the final model, 5 training seeds.](../results/figures/fig3_bo.png){width=100%}
+![**BO, live run.** (a) Progress: B of each probe (colour = activation, × = repeat of an earlier configuration) and the best F1 so far (black line, right axis). (b) The GP at the end (mean ± 2 sd) against the measured landscape (dashed: mean over seeds), dots = probes. (c) Training F1 per epoch of the final model, 5 training seeds.](../results/figures/fig3_bo.png){width=100%}
 
 **Progress output** (the package's table is in `results/search/bo_s0/progress.txt`). The probes in order (act, B,
 F1) are: {{bo_progress_text}}. The best value was found at probe {{bo|probe_first_best}}, and after that UCB kept
@@ -22,7 +22,7 @@ proposing the same point. Only {{bo|n_unique}} of {{bo|n_probes}} probes were di
 length scales are {{bo_ls_text}} (for $\log_2 B$ and the three one-hot columns).
 
 **Result.** BO selects **{{bo|best|act}}, B = {{bo|best|B}}** (validation F1 {{bo|best|fitness:.4f}} on seed 0;
-3-seed mean {{bo|best_mean3:.4f}}). The final model (train + validation, {{final|final_bo|steps}} SGD steps) has a
+{{n_seeds}}-seed mean {{bo|best_mean3:.4f}}). The final model (train + validation, {{final|final_bo|steps}} SGD steps) has a
 test macro-F1 of **{{final|final_bo|test_f1_mean:.4f}} ± {{final|final_bo|test_f1_sd:.4f}}** (5 seeds; seed 0:
 {{final|final_bo|rows|0|test_f1:.4f}}).
 
