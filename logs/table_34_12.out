@@ -1,0 +1,18 @@
+[sweep mlds-deepdish4_12] pid 0c659be5 {'n_raw': 9517, 'n_dup_removed': 20, 'n_dup_label_conflict': 0, 'n_train': 7597, 'n_val': 1900} gpu=NVIDIA RTX A6000 jobs=303 todo=303
+  0/303 tanh B=536 seed=3 f1=0.9522 ep=237 wall=8.9s
+  20/303 tanh B=168 seed=3 f1=0.9557 ep=103 wall=8.8s
+  40/303 sigmoid B=191 seed=3 f1=0.9498 ep=243 wall=17.1s
+  60/303 relu B=863 seed=3 f1=0.9522 ep=232 wall=6.5s
+  80/303 tanh B=667 seed=3 f1=0.9528 ep=357 wall=11.0s
+  100/303 tanh B=768 seed=3 f1=0.9521 ep=378 wall=11.2s
+  120/303 tanh B=661 seed=3 f1=0.9534 ep=357 wall=10.7s
+  140/303 sigmoid B=983 seed=3 f1=0.9466 ep=991 wall=26.0s
+  160/303 tanh B=450 seed=4 f1=0.9561 ep=250 wall=9.5s
+  180/303 sigmoid B=124 seed=4 f1=0.9552 ep=225 wall=23.9s
+  200/303 tanh B=237 seed=4 f1=0.9572 ep=166 wall=10.6s
+  220/303 relu B=394 seed=4 f1=0.9558 ep=105 wall=4.9s
+  240/303 sigmoid B=938 seed=4 f1=0.9484 ep=1136 wall=29.4s
+  260/303 sigmoid B=406 seed=4 f1=0.9500 ep=582 wall=24.1s
+  280/303 relu B=512 seed=4 f1=0.9564 ep=138 wall=4.7s
+  300/303 sigmoid B=760 seed=4 f1=0.9479 ep=965 wall=16.6s
+[sweep mlds-deepdish4_12] done

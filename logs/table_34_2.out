@@ -3,3 +3,16 @@
   20/303 sigmoid B=242 seed=3 f1=0.9530 ep=407 wall=21.7s
   40/303 sigmoid B=528 seed=3 f1=0.9526 ep=694 wall=23.9s
   60/303 relu B=111 seed=3 f1=0.9559 ep=55 wall=4.7s
+  80/303 relu B=825 seed=3 f1=0.9532 ep=225 wall=8.9s
+  100/303 relu B=1016 seed=3 f1=0.9538 ep=319 wall=12.7s
+  120/303 sigmoid B=480 seed=3 f1=0.9510 ep=644 wall=22.7s
+  140/303 relu B=142 seed=3 f1=0.9559 ep=55 wall=4.5s
+  160/303 tanh B=325 seed=4 f1=0.9555 ep=185 wall=8.3s
+  180/303 sigmoid B=531 seed=4 f1=0.9505 ep=769 wall=25.3s
+  200/303 sigmoid B=355 seed=4 f1=0.9479 ep=416 wall=15.8s
+  220/303 tanh B=934 seed=4 f1=0.9555 ep=493 wall=13.8s
+  240/303 relu B=123 seed=4 f1=0.9591 ep=43 wall=3.4s
+  260/303 sigmoid B=75 seed=4 f1=0.9557 ep=155 wall=19.0s
+  280/303 relu B=528 seed=4 f1=0.9564 ep=138 wall=4.4s
+  300/303 sigmoid B=1011 seed=4 f1=0.9479 ep=1220 wall=27.3s
+[sweep mlds-deepdish1_2] done

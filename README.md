@@ -7,7 +7,7 @@ I tune the mini-batch size B ∈ [16, 1024] and the hidden activation ∈ {ReLU,
 MLP (784 → 128 → 10) trained by mini-batch SGD on the digit subset (labels 0–9) of the Assignment 3 FEMNIST data.
 The fitness is the validation macro-F1 at convergence. Part 1 is a Genetic Algorithm written from scratch
 (`automl/ga.py`); Part 2 uses the `bayesian-optimization` package 3.4.0 (`automl/bo.py`). Because the search space is
-small (3 × 1009 configurations), I also trained **every** configuration with several seeds (the "landscape"), which lets
+small (3 × 1009 configurations), I also trained **every** configuration with 5 seeds (the "landscape", 15,135 runs), which lets
 me check whether the GA and the BO really found the good region. Main numbers are in `results/summary.json`
 and in the report.
 
@@ -66,7 +66,7 @@ A restarted GA/BO run with the same `--name` replays its logged evaluations, so 
 
 ```bash
 python -m automl.datastats                                              # 1. data checks + sample figure (no GPU)
-# 2. the landscape: all 3 x 1009 configs, seeds 0,1,2 (any number of shards/GPUs; finished jobs are skipped)
+# 2. the landscape: all 3 x 1009 configs, seeds 0,1,2 then 3,4 (any number of shards/GPUs; finished jobs are skipped)
 bash scripts/launch_table.sh 0,1,2 20 0:0,0:1,0:2,0:3                   #    shards 0-3 on GPU 0 of this host, etc.
 # 3. Part 1 and Part 2 on the real black box (training seed 0)
 CUDA_VISIBLE_DEVICES=0 python -m automl.search --method ga --name ga_s0 --seed 0
@@ -107,4 +107,4 @@ Laptop ↔ cluster: `scripts/sync_up.sh` (code + data), `scripts/remote.sh <host
 | `gputests patience` | 75 configs with patience 50; replay the stopping rule with patience 5…50 | F1 with patience 10 ≈ patience 50 (difference ≪ seed SD), ranking kept | partly failed: mean gain +0.002, but up to +0.011 at large B / sigmoid; best config unchanged |
 | `gputests lrscale` | lr ∝ B (constant lr/B) | the small-B advantage shrinks (flatter F1 vs B) | passed (curve flat, 0 diverged) |
 | `final --mode rule` | nested split: train length chosen without a validation set (same steps / same epochs) vs early stopping | all within seed noise | failed for 'same steps' (−0.006); 'same epochs' closer, so I use it |
-| `replay` | GA/BO/random 100× on the measured landscape, picks scored on unseen seeds 1–2 | GA and BO picks in the top few % of all 3027 configs and ≥ random search at equal cost | see report Sec. 4 |
+| `replay` | GA/BO/random 100× on the measured landscape, picks scored on the unseen complete seeds (seeds 1–4) | GA and BO picks in the top few % of all 3027 configs and ≥ random search at equal cost | passed: mean score on seeds 1–4: GA 0.9690, BO 0.9684 (both ≥ 99.9th percentile), random search 0.9611 (40) / 0.9625 (80) |
