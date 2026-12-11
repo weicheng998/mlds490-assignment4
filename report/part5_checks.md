@@ -11,18 +11,18 @@ mean gain is {{val|patience|mean_gain_p50_minus_p10:+.4f}} (max {{val|patience|m
 {{patience_analysis|n_zero_gain_relu_tanh_B_le_91}} of {{patience_analysis|n_relu_tanh_B_le_91}} configurations did not
 change at all. The gain is concentrated in large B ({{patience_analysis|gain_largeB:+.4f}} for B ≥ 512 vs
 {{patience_analysis|gain_smallB:+.4f}} for B ≤ 45) and in sigmoid ({{patience_analysis|gain_by_act|sigmoid:+.4f}}).
-These are the slow learners, whose validation loss can stay flat for 10 epochs and then improve again. So my
-black box makes the slope against large B (and sigmoid) somewhat steeper than it really is. The optimum does not
-move: with patience 50 the best is still {{patience_analysis|best_p50|act}}, B = {{patience_analysis|best_p50|B}}
+These are the slow learners, whose validation loss can stay flat for 10 epochs and then improve again. So I think my
+black box probably makes the slope against large B (and sigmoid) somewhat steeper than it really is. The best configuration did
+not change: with patience 50 the best is still {{patience_analysis|best_p50|act}}, B = {{patience_analysis|best_p50|B}}
 (F1 {{patience_analysis|best_p50|f1:.4f}}; next {{patience_analysis|second_p50|act}}, B =
 {{patience_analysis|second_p50|B}}). I kept patience 10 as the definition, because GA and BO had already optimised
 it, but I think the *size* of the small-B advantage in Fig. 1 is a bit overstated.
 
 **Why does small B win?** My hypothesis was that the SGD noise scale lr/B acts as a regulariser. If that is true,
 scaling lr with B (lr = 0.05·B/64, so lr/B is the same for every B) should remove most of the small-B advantage.
-Fig. 5b (2 seeds per point) agrees with this: {{lrscale_text}} The curves are roughly flat, and B = 16 is now *worse*
-than with the fixed lr, because its lr drops to 0.0125. So I think "small B wins" here really means "a larger lr/B
-wins" for this fixed learning rate. Tuning B with a fixed lr is partly tuning the noise scale. This rests on only 2
+Fig. 5b (2 seeds per point) seems to agree with this: {{lrscale_text}} The curves are roughly flat, and B = 16 is now *worse*
+than with the fixed lr, because its lr drops to 0.0125. So my current interpretation is that "small B wins" here mostly means "a larger lr/B
+wins" for this fixed learning rate. If this is right, tuning B with a fixed lr is partly tuning the noise scale. This rests on only 2
 seeds per point, so I see it as a hint, not a proof.
 
 **How long to train the final model (no validation set left).** I decided this with a simulation that does not
@@ -30,7 +30,7 @@ touch the test set. I split the 80% training part again (80/20, another seed) an
 get a length. Then I trained on the whole 80% part for the same number of SGD *steps*, or for the same number of
 *epochs* (25% more steps), and scored both on the real validation set (5 seeds, both chosen configs; Fig. 5c):
 {{rule_text}} I had predicted that both rules would be within one seed SD of early stopping. **That was wrong for
-"same steps"**, and "same epochs" was better for both configs. I think there are two reasons. First, early stopping on
+"same steps"**, and "same epochs" was better for both configs. I am not fully sure why, but I have two guesses. First, early stopping on
 the smaller inner split stops early. Second, the early-stopping reference is a bit optimistic, because it picks its
 checkpoint on the same validation set it is scored on. So the final models train for the median best epoch of seeds 0–2
 (from the logs) times the number of batches per epoch on train + validation. The SD of 0.003–0.006 between seeds also

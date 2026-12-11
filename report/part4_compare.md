@@ -18,11 +18,12 @@ configurations on seed 0 would pick {{replay|exhaustive_seed0|act}}, B = {{repla
 **Pros and cons.** *GA:* simple, needs no model of the function and handles the categorical gene naturally. Its
 population and age structure should make it less sensitive to one lucky noisy value, because it keeps sampling
 around good regions (my guess; I did not test this directly). But it needs many evaluations ({{ga|n_unique_trained}} distinct trainings here) and several design choices
-(encoding, scaling, lifespan, elite). As my tests showed, these choices can introduce silent bias or lose the best
-solution. *BO:* very sample-efficient. Here it found the boundary optimum after {{bo|probe_first_best}} probes, and
+(encoding, scaling, lifespan, elite). In my tests, some of these choices introduced a silent bias or lost the best
+solution. *BO:* it seemed very sample-efficient here. Here it found the boundary optimum after {{bo|probe_first_best}} probes, and
 the GP gives an interpretable picture of the landscape (Fig. 3b). But it depends on the kernel and input scaling
 (the package default loses the activation effect), it can get stuck re-proposing one point (repeats in the live
-run), and fitting the GP costs time that grows with the number of points (small here). In my opinion, for this
-small, smooth, nearly monotone landscape, BO is the better tool. But neither method can do much better
-than the noise floor allows, and both end up close to exhaustive search. Random search is a surprisingly strong baseline here, except when the optimum is at the
+run), and fitting the GP costs time that grows with the number of points (small here). For this small, smooth, nearly
+monotone landscape, I would lean towards BO, mainly because it needed far fewer trainings, but I am not sure this
+holds for bigger search spaces. Neither method can do much better than the noise floor allows, and both end up
+close to exhaustive search. Random search is a surprisingly strong baseline here, except when the optimum is at the
 boundary.

@@ -5,7 +5,7 @@
 parameters, but it warns that they are "experimental". An `int` parameter is suggested as a float, and the package
 rounds it inside the kernel and before calling my function. A categorical parameter is one-hot encoded, and the kernel
 sees the arg-max one-hot vector, so the GP only ever sees valid categories. I read the code and tested both
-(Fig. 4c, below). One problem matters here: the package's default GP is a Matern-2.5 kernel with **one isotropic
+(Fig. 4c, below). One thing I worried about: the package's default GP is a Matern-2.5 kernel with **one isotropic
 length scale** and no input scaling. With the native `int` B, one axis runs over 16–1024 while each one-hot axis is
 0/1. My choices are: (1) B enters as a float $x=\log_2 B\in[4,10]$, and the objective uses
 $B=\text{round}(2^x)$, because F1 changes roughly linearly in $\log B$ (Fig. 1a); (2) the activation is a
@@ -38,18 +38,18 @@ random state) reproduced {{bo|offline_replay_same_probes}}/{{bo|n_probes}} of th
 {{val|bo_gp|max_fit_err_alpha_1e6:.0e}}, std there ≤ {{val|bo_gp|std_at_data_max:.0e}}), and α = 0.5 smooths it
 (error {{val|bo_gp|max_fit_err_alpha_05:.4f}}). UCB with κ = 0 proposes the arg-max of the GP mean
 ({{val|bo_gp|suggest_kappa0}}), and κ = 1000 proposes the arg-max of the std ({{val|bo_gp|suggest_kappa1000}}),
-exactly as the formula $\mu+\kappa\sigma$ predicts. *Scale test:* the true ReLU − sigmoid gap is 0.020 at every B. With
+which is what the formula $\mu+\kappa\sigma$ predicts. *Scale test:* the true ReLU − sigmoid gap is 0.020 at every B. With
 raw int B and the package kernel, the fitted length scale collapses to
 {{val|bo_scale|results|int B + package kernel|length_scale|0}}. The GP then predicts the same value for every
 activation at an unseen B (gap {{val|bo_scale|results|int B + package kernel|pred_relu_minus_sigmoid:.3f}}).
 With $\log_2 B$ + ARD it predicts {{val|bo_scale|results|log2 B + ARD (mine)|pred_relu_minus_sigmoid:.3f}}. My
-guess had been the opposite failure (a very *long* length scale), but the result is the same: the activation
-information is lost. *Synthetic functions with a known optimum* (30 runs × 30 evaluations; Fig. 4c): my setup reached
+guess had been the opposite failure (a very *long* length scale), but in both cases the activation
+information seems to be lost. *Synthetic functions with a known optimum* (30 runs × 30 evaluations; Fig. 4c): my setup reached
 success 1.00 on the interior, boundary (B* = 16) and "activation-only" functions, and
 {{val|bo_synth|results|bowl B*=200 + noise 0.002|BO mine (log2 B, ARD, alpha 0.05)|success:.2f}} with noise
 (package default: {{val|bo_synth|results|bowl B*=200 + noise 0.002|BO package default (int B, iso, alpha 1e-6)|success:.2f}};
-random search: {{val|bo_synth|results|bowl B*=200 + noise 0.002|random search|success:.2f}}). Random search fails at
-the boundary optimum ({{val|bo_synth|results|boundary B*=16|random search|success:.2f}}), and BO does not.
+random search: {{val|bo_synth|results|bowl B*=200 + noise 0.002|random search|success:.2f}}). Random search struggles with
+the boundary optimum ({{val|bo_synth|results|boundary B*=16|random search|success:.2f}}), while BO did not in these runs.
 *Shuffled-label control:* with the training labels permuted, BO's best validation F1 was
-{{val|shuffled|f1_max:.3f}} (all {{val|shuffled|n_evals}} trainings ≤ {{val|shuffled|f1_max:.3f}}, chance level). So
-the search does not "find" signal where there is none, and no validation information leaks into training.
+{{val|shuffled|f1_max:.3f}} (all {{val|shuffled|n_evals}} trainings ≤ {{val|shuffled|f1_max:.3f}}, chance level). This
+suggests that the search does not "find" signal where there is none, and I did not see signs of validation information leaking into training.

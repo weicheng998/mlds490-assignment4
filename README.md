@@ -68,13 +68,14 @@ A restarted GA/BO run with the same `--name` replays its logged evaluations, so 
 python -m automl.datastats                                              # 1. data checks + sample figure (no GPU)
 # 2. the landscape: all 3 x 1009 configs, seeds 0,1,2 then 3,4 (any number of shards/GPUs; finished jobs are skipped)
 bash scripts/launch_table.sh 0,1,2 20 0:0,0:1,0:2,0:3                   #    shards 0-3 on GPU 0 of this host, etc.
+bash scripts/launch_table.sh 3,4 20 0:0,0:1,0:2,0:3                     #    then seeds 3,4 the same way
 # 3. Part 1 and Part 2 on the real black box (training seed 0)
 CUDA_VISIBLE_DEVICES=0 python -m automl.search --method ga --name ga_s0 --seed 0
 CUDA_VISIBLE_DEVICES=0 python -m automl.search --method ga --name gapure_s0 --cache ga_s0 --seed 0 --no-elite
 CUDA_VISIBLE_DEVICES=0 python -m automl.search --method bo --name bo_s0 --seed 0
 # 4. final-length rule check (validation only), then final models on train+val and the test F1
 CUDA_VISIBLE_DEVICES=0 python -m automl.final --mode rule  --B <B> --act <act> --seeds 0,1,2,3,4
-CUDA_VISIBLE_DEVICES=0 python -m automl.final --mode final --B <B> --act <act> --seeds 0,1,2,3,4 --name ga   # and --name bo
+CUDA_VISIBLE_DEVICES=0 python -m automl.final --mode final --B <B> --act <act> --seeds 0,1,2,3,4 --rule epochs --name ga   # and --name bo
 # 5. validation experiments
 CUDA_VISIBLE_DEVICES=0 python -m automl.gputests --tests patience,shuffled,lrscale
 python -m automl.validate --tests all                                   # CPU, ~5 min with 10 processes
@@ -88,12 +89,12 @@ Laptop ↔ cluster: `scripts/sync_up.sh` (code + data), `scripts/remote.sh <host
 
 ## Validation tests: what each one checks and what I expected
 
-"Prediction" was written before the run. Where a prediction failed, the report says so and what I changed.
+Run one test with `python -m automl.validate --tests <name>` or `python -m automl.gputests --tests <name>` (names as in the first column). "Prediction" was written before the run. Where a prediction failed, the report says so and what I changed.
 
 | test (command) | what it does | prediction (expected result) | outcome |
 |---|---|---|---|
-| `validate ga_roulette` | 200k spins on known weights; all-zero, single-nonzero and NaN fitness; selection pressure for 12 F1 values in [0.950, 0.968] | frequencies = w/Σw (χ² p > 0.01); zero weight never picked; all-zero → uniform; raw F1 → best/worst ≈ 1.02 (no pressure), window → 11 | passed |
-| `validate ga_encoding` | all 2^10 B codes, Gray adjacency, round trips, repair of the invalid 2-bit act code | every code valid, B ∈ [16, 1024] incl. both ends; any B within 0.4 % of a reachable one; act 1/3 each after repair | passed |
+| `validate roulette` | 200k spins on known weights; all-zero, single-nonzero and NaN fitness; selection pressure for 12 F1 values in [0.950, 0.968] | frequencies = w/Σw (χ² p > 0.01); zero weight never picked; all-zero → uniform; raw F1 → best/worst ≈ 1.02 (no pressure), window → 11 | passed |
+| `validate encoding` | all 2^10 B codes, Gray adjacency, round trips, repair of the invalid 2-bit act code | every code valid, B ∈ [16, 1024] incl. both ends; any B within 0.4 % of a reachable one; act 1/3 each after repair | passed |
 | `validate ga_flat` | GA on a constant function, 3000 runs × 60 generations, one individual per run | no drift: act 1/3 each, B code uniform. (2-bit act code: drifts to ReLU — this test found that bias) | ternary code: passed (p = 0.67). 2-bit code: ReLU 0.409 (p = 1.5e-18), so I switched to the ternary code |
 | `validate ga_track` | move the optimum (B* ∈ {16, 45, 200, 700, 1024}, best act varies), 40 runs each | pick follows: median \|log2 B − log2 B*\| < 0.3, right act > 90 %, also at the boundaries | passed (worst median log2 error 0.039, act 100 %) |
 | `validate ga_age` | lifetimes of all individuals; a "super-fit" individual | every individual lives exactly 3 generations (pure age); only the elite can live longer | passed |

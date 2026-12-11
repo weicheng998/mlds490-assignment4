@@ -622,7 +622,7 @@ def make_texts():
                   f"{fb['test_f1_mean']:.4f} ± {fb['test_f1_sd']:.4f} (BO); without the {fg['n_test_overlap']} test images "
                   f"that also occur in the training pool, {np.mean([r['test_f1_without_overlap'] for r in fg['rows']]):.4f} and "
                   f"{np.mean([r['test_f1_without_overlap'] for r in fb['rows']]):.4f}. ")
-        t += ("So I think the two methods found the same answer, and the remaining difference is noise. Cost was "
+        t += ("So I think the two methods found essentially the same answer, and my guess is that the remaining difference is mostly noise. Cost was "
               f"different: the GA trained {g['n_unique_trained']} distinct configurations in {g['wall_total_min']:.0f} min, the BO "
               f"{b['n_unique']} in {b['wall_total_min']:.0f} min (same GPU).")
         S["compare_text"] = t

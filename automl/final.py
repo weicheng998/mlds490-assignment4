@@ -5,6 +5,7 @@ for early stopping, and the test set must not be used to pick the length. Rule (
 test set, with the `rule` check below, which uses only train/validation data), `--rule`:
     steps:  the same number of SGD updates as the early-stopping checkpoint of the chosen config on the 80/20 split
     epochs: the same number of epochs (median best epoch x batches per epoch of train+val = more updates)
+            -> the default and the rule used for the reported models (the `rule` check favoured it)
     (medians over the logged training seeds of that config).
 `rule` mode checks this on a nested split: inside the 80% train part, a 80/20 "inner" split gives an
 early-stopping length; then a model is trained on the whole 80% part for (a) the same number of updates or
@@ -12,7 +13,7 @@ early-stopping length; then a model is trained on the whole 80% part for (a) the
 an early-stopped model.
 
 usage: CUDA_VISIBLE_DEVICES=0 python -m automl.final --mode rule  --B 16 --act relu --seeds 0,1,2,3,4
-       CUDA_VISIBLE_DEVICES=0 python -m automl.final --mode final --B 16 --act relu --seeds 0,1,2,3,4 --name ga
+       CUDA_VISIBLE_DEVICES=0 python -m automl.final --mode final --B 17 --act relu --seeds 0,1,2,3,4 --rule epochs --name ga
 Only `final` mode loads the test set, after training is finished.
 """
 import argparse
@@ -46,7 +47,7 @@ def main():
     ap.add_argument("--act", required=True)
     ap.add_argument("--seeds", default="0,1,2,3,4")
     ap.add_argument("--name", default=None)
-    ap.add_argument("--rule", choices=["steps", "epochs"], default="steps",
+    ap.add_argument("--rule", choices=["steps", "epochs"], default="epochs",
                     help="final length: same # SGD steps or same # epochs as the early-stopping checkpoint")
     ap.add_argument("--allow-cpu", action="store_true")
     a = ap.parse_args()

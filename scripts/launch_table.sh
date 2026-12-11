@@ -3,7 +3,7 @@
 # e.g. bash scripts/launch_table.sh 0,1,2 22 0:0,0:1,2:2,2:3
 SEEDS=$1; NSHARD=$2; LIST=$3
 PY=${PY:-$HOME/.conda/envs/myenv/bin/python}
-cd ~/mlds_a4 && mkdir -p logs
+cd "$(dirname "$0")/.." && mkdir -p logs
 H=$(hostname | cut -d. -f1)
 for gs in ${LIST//,/ }; do
   g=${gs%%:*}; s=${gs##*:}
